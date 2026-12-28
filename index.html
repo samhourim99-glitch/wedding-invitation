@@ -14,109 +14,229 @@
 
 <style>
 
-*{box-sizing:border-box}
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&display=swap');
 
-body{
+:root {
 
- margin:0;
+  --gold:#b18a45;
 
- font-family:Tahoma,Arial,sans-serif;
+  --dark:#654b29;
 
- background:#f8f1e5;
-
- color:#70552f;
-
- text-align:center;
+  --cream:#fffaf0;
 
 }
 
-.page{
+* {box-sizing:border-box}
 
- min-height:100vh;
+body {
 
- padding:35px 18px;
+  margin:0;
 
- display:flex;
+  font-family:'Cairo',sans-serif;
 
- align-items:center;
+  color:var(--dark);
 
- justify-content:center;
+  background:linear-gradient(135deg,#fffaf0,#f3e5c8,#fffaf0);
 
-}
-
-.card{
-
- width:100%;
-
- max-width:470px;
-
- padding:32px 22px;
-
- border:2px solid #c5a66b;
-
- outline:5px double #c5a66b;
-
- outline-offset:-11px;
-
- background:#fffaf1;
-
- box-shadow:0 12px 35px #8b714533;
-
- border-radius:12px;
+  text-align:center;
 
 }
 
-.small{letter-spacing:2px;color:#a47c3c}
+.page {
 
-h1{font-size:43px;color:#a47c3c;margin:18px 0}
+  width:min(92%,540px);
 
-h2{font-size:24px;color:#9b753b}
+  margin:35px auto;
 
-p{line-height:2;font-size:16px}
+  padding:28px 20px;
 
-.line{height:1px;background:#c5a66b;margin:23px 0}
+  border:1px solid #d4b879;
 
-button{
+  border-radius:25px;
 
- border:0;border-radius:30px;padding:13px 24px;
+  background:rgba(255,255,255,.75);
 
- background:#a47c3c;color:white;font-size:16px;
-
- cursor:pointer;margin:8px;
+  box-shadow:0 12px 40px #8d6c3020;
 
 }
 
-button:hover{opacity:.85}
+.gold {color:var(--gold)}
 
-.hidden{display:none}
+.small {font-size:14px;color:#92764c}
 
-#countdown{
+h1,h2,.names {font-family:'Amiri',serif}
 
- display:flex;justify-content:center;gap:10px;
+h1 {font-size:34px;margin:10px 0}
 
- margin:20px 0;direction:rtl;
+.names {font-size:39px;color:#a27a35;margin:18px 0}
+
+.heart {color:#b88b62;font-size:25px}
+
+button {
+
+  border:0;
+
+  border-radius:30px;
+
+  padding:13px 25px;
+
+  background:linear-gradient(120deg,#b18a45,#e0c58b);
+
+  color:white;
+
+  font-family:inherit;
+
+  font-size:16px;
+
+  cursor:pointer;
+
+  margin:8px;
 
 }
 
-.time{
+button:hover {opacity:.9}
 
- background:#f1e5d0;border-radius:10px;
+#invitation {display:none}
 
- padding:12px 8px;min-width:65px;
+.envelope {
+
+  margin:30px auto;
+
+  width:220px;
+
+  height:145px;
+
+  position:relative;
+
+  background:#d9bd83;
+
+  border-radius:8px;
+
+  cursor:pointer;
+
+  box-shadow:0 8px 20px #8b6a3430;
+
+  transition:transform .5s;
 
 }
 
-.time strong{display:block;font-size:23px}
+.envelope:before {
 
-.message{
+  content:"";
 
- background:#f8f0e2;padding:20px;
+  position:absolute;
 
- border-radius:12px;border:1px solid #c5a66b;
+  top:0;left:0;
 
- margin-top:20px;
+  border-left:110px solid transparent;
+
+  border-right:110px solid transparent;
+
+  border-top:85px solid #c9a765;
+
+  transform-origin:top;
+
+  transition:transform .7s;
+
+  z-index:2;
 
 }
+
+.envelope:after {
+
+  content:"♥";
+
+  position:absolute;
+
+  top:55px;left:95px;
+
+  font-size:30px;
+
+  color:#fff8e9;
+
+  z-index:3;
+
+}
+
+.envelope.open:before {
+
+  transform:rotateX(180deg);
+
+}
+
+.envelope.open {
+
+  transform:translateY(8px);
+
+}
+
+.info {
+
+  margin:20px 0;
+
+  padding:17px 10px;
+
+  border-top:1px solid #ddc99e;
+
+  border-bottom:1px solid #ddc99e;
+
+}
+
+.info p {margin:8px}
+
+.countdown {
+
+  display:flex;
+
+  justify-content:center;
+
+  gap:9px;
+
+  margin:18px 0;
+
+  direction:rtl;
+
+}
+
+.time {
+
+  background:#f5ecd9;
+
+  border:1px solid #ddc99e;
+
+  border-radius:12px;
+
+  padding:10px 8px;
+
+  min-width:65px;
+
+}
+
+.time strong {display:block;font-size:23px;color:#9a7335}
+
+.message {
+
+  background:#fff9ec;
+
+  border:1px solid #e4d2aa;
+
+  border-radius:17px;
+
+  padding:20px 15px;
+
+  line-height:2.1;
+
+  font-family:'Amiri',serif;
+
+  font-size:19px;
+
+  margin:20px 0;
+
+}
+
+a {color:#8e6a2e;text-decoration:none}
+
+.footer {font-size:13px;color:#a28b66;margin-top:25px}
 
 </style>
 
@@ -126,143 +246,241 @@ button:hover{opacity:.85}
 
 <div class="page">
 
-<div class="card">
+  <div class="gold">بسم الله الرحمن الرحيم</div>
 
-<div id="envelope">
+  <h1>دعوة لحضور حفل زفاف</h1>
 
-<p class="small">بسم الله الرحمن الرحيم</p>
+  <p class="small">بكل الحب والفرح، نتشرف بدعوتكم لمشاركتنا أجمل أيام العمر</p>
 
-<p>بكل الحب والفرح ندعوكم لمشاركتنا أجمل لحظات العمر</p>
+  <div class="envelope" id="envelope" onclick="openInvitation()"></div>
 
-<h1>محمد & وعد</h1>
+  <button id="openBtn" onclick="openInvitation()">افتح دعوتك ❤️</button>
 
-<div class="line"></div>
+  <div id="invitation">
 
-<p>حكاية عمر تبدأ بحب ❤️</p>
+    <div class="names">محمد <span class="heart">&</span> وعد</div>
 
-<button onclick="openInvitation()">افتح دعوتنا 💌</button>
+    <p>بكل الحب، ندعوكم لمشاركتنا فرحة العمر</p>
 
-</div>
+    <div class="info">
 
-<div id="invitation" class="hidden">
+      <h2 class="gold">موعد الزفاف</h2>
 
-<p class="small">دعوة زفاف</p>
+      <p>الثلاثاء 15 / 06 / 2027</p>
 
-<h1>محمد & وعد</h1>
+      <p>من الساعة 9:00 مساءً حتى 12:00 منتصف الليل</p>
 
-<h2>حكاية عمر تبدأ بحب</h2>
+    </div>
 
-<p>ومن بين كل الأقدار، كان لقاؤنا أجملها، وبحضوركم تكتمل فرحتنا.</p>
+    <h2 class="gold">العد التنازلي لفرحتنا</h2>
 
-<div class="line"></div>
+    <div class="countdown">
 
-<h2>الثلاثاء 15 حزيران 2027</h2>
+      <div class="time"><strong id="days">0</strong><span>يوم</span></div>
 
-<p>من الساعة 9 مساءً حتى 12 منتصف الليل</p>
+      <div class="time"><strong id="hours">0</strong><span>ساعة</span></div>
 
-<div class="line"></div>
+      <div class="time"><strong id="minutes">0</strong><span>دقيقة</span></div>
 
-<h2>Panorama Blue</h2>
+      <div class="time"><strong id="seconds">0</strong><span>ثانية</span></div>
 
-<p>عمّان – امتداد شارع السلام</p>
+    </div>
 
-<button onclick="window.open('https://www.google.com/maps/search/?api=1&query=Panorama+Blue+Amman+Jordan','_blank')">
+    <div class="info">
 
-موقع القاعة 📍
+      <h2 class="gold">مكان الحفل</h2>
 
-</button>
+      <p>Panorama Blue</p>
 
-<div class="line"></div>
+      <p>عمّان – امتداد شارع السلام</p>
 
-<h2>الوقت المتبقي على فرحتنا</h2>
+      <a target="_blank" href="https://www.google.com/maps/search/?api=1&query=Panorama+Blue+Amman+Jordan">
 
-<div id="countdown">
+        📍 افتح الموقع على خرائط Google
 
-<div class="time"><strong id="days">0</strong>يوم</div>
+      </a>
 
-<div class="time"><strong id="hours">0</strong>ساعة</div>
+    </div>
 
-<div class="time"><strong id="minutes">0</strong>دقيقة</div>
+    <h2 class="gold">إلى وعد ❤️</h2>
 
-<div class="time"><strong id="seconds">0</strong>ثانية</div>
+    <div class="message">
 
-</div>
+      لم تكوني مجرد صدفة جميلة في حياتي، بل كنتِ أجمل اختيار وأحلى نصيب.<br>
 
-<div class="line"></div>
+      واليوم، لا أبدأ معكِ يوماً جديداً فقط، بل أبدأ معكِ عمراً كاملاً، أتمنى أن نملأه حباً وطمأنينة وضحكات لا تنتهي.<br>
 
-<div class="message">
+      وعد، أتمنى أن أبقى لكِ الأمان والسند، وأن تكون كل أيامنا القادمة أجمل من أحلامنا.<br>
 
-<h2>إلى وعد، حبيبتي ❤️</h2>
+      أحبكِ اليوم، وغداً، وكل العمر.<br>
 
-<p>لم تكوني مجرد صدفة جميلة في حياتي، بل كنتِ أجمل اختيار وأحلى نصيب.</p>
+      محمد ❤️
 
-<p>واليوم، لا أبدأ معكِ يوماً جديداً فقط، بل أبدأ معكِ عمراً كاملاً، أتمنى أن نملأه حباً وطمأنينة وضحكات لا تنتهي.</p>
+    </div>
 
-<p>وعد، أتمنى أن أبقى لكِ الأمان والسند، وأن تكون كل أيامنا القادمة أجمل من أحلامنا.</p>
+    <button onclick="playMusic()" id="musicBtn">♫ تشغيل موسيقى رومانسية</button>
 
-<div class="line"></div>
+    <button onclick="stopMusic()">إيقاف الموسيقى</button>
 
-<h2>أحبكِ اليوم، وغداً، وكل العمر.</h2>
+    <p>
 
-<p>محمد ❤️</p>
+      <a href="https://wa.me/962791300103?text=%D9%8A%D8%B3%D8%B9%D8%AF%D9%86%D8%A7%20%D8%AA%D8%A3%D9%83%D9%8A%D8%AF%20%D8%AD%D8%B6%D9%88%D8%B1%D9%83%D9%85%20%D8%AD%D9%81%D9%84%20%D8%B2%D9%81%D8%A7%D9%81%20%D9%85%D8%AD%D9%85%D8%AF%20%D9%88%D9%88%D8%B9%D8%AF%20%D9%8A%D9%88%D9%85%2015%20%D8%AD%D8%B2%D9%8A%D8%B1%D8%A7%D9%86%202027"
 
-</div>
+      target="_blank">
 
-<div class="line"></div>
+        <button>تأكيد الحضور عبر واتساب 💌</button>
 
-<p>حضوركم أجمل هدية لنا ❤️</p>
+      </a>
 
-<button onclick="window.open('wa.me/962791300103?text='+encodeURIComponent('يسعدنا تأكيد حضوركم حفل زفاف محمد ووعد يوم 15 حزيران 2027'),'_blank')">
+    </p>
 
-تأكيد الحضور عبر واتساب
+    <div class="footer">
 
-</button>
+      حضوركم يزيد فرحتنا جمالاً ❤️<br>
 
-</div>
+      محمد & وعد – 2027
 
-</div>
+    </div>
+
+  </div>
 
 </div>
 
 <script>
 
-function openInvitation(){
+function openInvitation() {
 
- document.getElementById('envelope').classList.add('hidden');
+  document.getElementById('envelope').classList.add('open');
 
- document.getElementById('invitation').classList.remove('hidden');
+  document.getElementById('invitation').style.display='block';
+
+  document.getElementById('openBtn').style.display='none';
+
+  setTimeout(()=>{
+
+    document.getElementById('invitation').scrollIntoView({behavior:'smooth'});
+
+  },300);
 
 }
 
-const weddingDate = new Date('2027-06-15T21:00:00+03:00').getTime();
+const weddingDate = new Date(2027,5,15,21,0,0).getTime();
 
-function updateCountdown(){
+function updateCountdown() {
 
- const now = Date.now();
+  let diff = weddingDate - Date.now();
 
- let diff = weddingDate-now;
+  if(diff < 0) diff = 0;
 
- if(diff<=0){
+  document.getElementById('days').textContent=Math.floor(diff/86400000);
 
-  document.getElementById('countdown').innerHTML='بدأت فرحتنا ❤️';
+  document.getElementById('hours').textContent=Math.floor(diff%86400000/3600000);
 
-  return;
+  document.getElementById('minutes').textContent=Math.floor(diff%3600000/60000);
 
- }
-
- document.getElementById('days').textContent=Math.floor(diff/86400000);
-
- document.getElementById('hours').textContent=Math.floor(diff%86400000/3600000);
-
- document.getElementById('minutes').textContent=Math.floor(diff%3600000/60000);
-
- document.getElementById('seconds').textContent=Math.floor(diff%60000/1000);
+  document.getElementById('seconds').textContent=Math.floor(diff%60000/1000);
 
 }
 
 updateCountdown();
 
 setInterval(updateCountdown,1000);
+
+// نغمة بيانو أصلية هادئة باستخدام Web Audio
+
+let audioContext=null;
+
+let musicTimer=null;
+
+let noteIndex=0;
+
+const melody=[
+
+  [261.63,329.63,392.00],
+
+  [293.66,349.23,440.00],
+
+  [261.63,329.63,392.00],
+
+  [220.00,293.66,349.23],
+
+  [246.94,329.63,392.00],
+
+  [293.66,369.99,440.00],
+
+  [261.63,329.63,392.00],
+
+  [220.00,261.63,329.63]
+
+];
+
+function playNote(freq,time,duration) {
+
+  const osc=audioContext.createOscillator();
+
+  const gain=audioContext.createGain();
+
+  osc.type='sine';
+
+  osc.frequency.value=freq;
+
+  gain.gain.setValueAtTime(0.0001,time);
+
+  gain.gain.exponentialRampToValueAtTime(0.12,time+0.03);
+
+  gain.gain.exponentialRampToValueAtTime(0.0001,time+duration);
+
+  osc.connect(gain);
+
+  gain.connect(audioContext.destination);
+
+  osc.start(time);
+
+  osc.stop(time+duration+0.05);
+
+}
+
+function playMusic() {
+
+  if(musicTimer) return;
+
+  audioContext=new (window.AudioContext || window.webkitAudioContext)();
+
+  audioContext.resume();
+
+  document.getElementById('musicBtn').textContent='♫ الموسيقى تعمل الآن';
+
+  musicTimer=setInterval(()=>{
+
+    const chord=melody[noteIndex%melody.length];
+
+    const now=audioContext.currentTime;
+
+    chord.forEach((freq,i)=>playNote(freq,now+i*0.12,1.5));
+
+    noteIndex++;
+
+  },1600);
+
+}
+
+function stopMusic() {
+
+  if(musicTimer) clearInterval(musicTimer);
+
+  musicTimer=null;
+
+  if(audioContext) {
+
+    audioContext.close();
+
+    audioContext=null;
+
+  }
+
+  document.getElementById('musicBtn').textContent='♫ تشغيل موسيقى رومانسية';
+
+}
 
 </script>
 
