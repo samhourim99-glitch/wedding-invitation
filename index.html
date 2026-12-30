@@ -1,419 +1,714 @@
 
-
 <!DOCTYPE html>
-
 <html lang="ar" dir="rtl">
-
 <head>
-
 <meta charset="UTF-8">
-
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#faf5eb">
 
 <title>المهندس محمد & وعد | دعوة زفاف</title>
 
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+
 <style>
-
-@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&display=swap');
-
-*{box-sizing:border-box}
-
-body{
-
- margin:0;
-
- font-family:'Cairo',sans-serif;
-
- color:#654b29;
-
- background:linear-gradient(135deg,#fffaf0,#f3e5c8,#fffaf0);
-
- text-align:center;
-
+* {
+  box-sizing: border-box;
 }
 
-.page{
-
- width:min(92%,540px);
-
- margin:35px auto;
-
- padding:28px 20px;
-
- border:1px solid #d4b879;
-
- border-radius:25px;
-
- background:rgba(255,255,255,.8);
-
- box-shadow:0 12px 40px #8d6c3020;
-
+:root {
+  --gold: #92713b;
+  --dark-gold: #735326;
+  --cream: #fffaf0;
+  --brown: #654b2d;
 }
 
-.gold{color:#b18a45}
-
-.small{font-size:14px;color:#92764c}
-
-h1,h2,.names{font-family:'Amiri',serif}
-
-h1{font-size:34px}
-
-.names{font-size:39px;color:#a27a35;margin:18px 0}
-
-.heart{color:#b88b62}
-
-button{
-
- border:0;
-
- border-radius:30px;
-
- padding:13px 25px;
-
- background:linear-gradient(120deg,#b18a45,#e0c58b);
-
- color:white;
-
- font-family:inherit;
-
- font-size:16px;
-
- cursor:pointer;
-
- margin:8px;
-
+body {
+  margin: 0;
+  padding: 15px 0;
+  background: #e8dfd0;
+  font-family: 'Amiri', serif;
+  color: var(--brown);
+  text-align: center;
 }
 
-#invitation{display:none}
-
-.envelope{
-
- margin:30px auto;
-
- width:220px;
-
- height:145px;
-
- position:relative;
-
- background:#d9bd83;
-
- border-radius:8px;
-
- cursor:pointer;
-
- box-shadow:0 8px 20px #8b6a3430;
-
- transition:transform .5s;
-
+.page {
+  width: min(94%, 650px);
+  min-height: 900px;
+  margin: 15px auto;
+  padding: 35px 22px;
+  position: relative;
+  overflow: hidden;
+  border: 5px double #d3bd98;
+  border-radius: 18px;
+  background-color: #faf5eb;
+  background-image:
+    radial-gradient(ellipse at 50% 50%, transparent 40%, #e8dccb55 100%),
+    radial-gradient(circle at 10% 15%, #ffffff 0 3px, transparent 5px),
+    radial-gradient(circle at 90% 85%, #ffffff 0 3px, transparent 5px),
+    repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 12px,
+      #bda98709 13px,
+      transparent 15px
+    );
+  box-shadow: 0 10px 40px #5d472b25;
 }
 
-.envelope:before{
-
- content:"";
-
- position:absolute;
-
- top:0;
-
- left:0;
-
- border-left:110px solid transparent;
-
- border-right:110px solid transparent;
-
- border-top:85px solid #c9a765;
-
- transform-origin:top;
-
- transition:transform .7s;
-
- z-index:2;
-
+.page::before,
+.page::after {
+  content: "❀  ❁  ❀  ❁  ❀  ❁  ❀";
+  position: absolute;
+  left: 0;
+  right: 0;
+  color: #c6b28f;
+  font-size: 34px;
+  opacity: .55;
+  pointer-events: none;
+  letter-spacing: 8px;
 }
 
-.envelope:after{
-
- content:"♥";
-
- position:absolute;
-
- top:55px;
-
- left:95px;
-
- font-size:30px;
-
- color:#fff8e9;
-
- z-index:3;
-
+.page::before {
+  top: 5px;
 }
 
-.envelope.open:before{transform:rotateX(180deg)}
-
-.envelope.open{transform:translateY(8px)}
-
-.info{
-
- margin:20px 0;
-
- padding:17px 10px;
-
- border-top:1px solid #ddc99e;
-
- border-bottom:1px solid #ddc99e;
-
+.page::after {
+  bottom: 5px;
 }
 
-.info p{margin:8px}
-
-.countdown{
-
- display:flex;
-
- justify-content:center;
-
- gap:9px;
-
- margin:18px 0;
-
- direction:rtl;
-
+.inner {
+  position: relative;
+  z-index: 1;
 }
 
-.time{
-
- background:#f5ecd9;
-
- border:1px solid #ddc99e;
-
- border-radius:12px;
-
- padding:10px 8px;
-
- min-width:65px;
-
+.gold {
+  color: var(--gold);
 }
 
-.time strong{
-
- display:block;
-
- font-size:23px;
-
- color:#9a7335;
-
+.blessing {
+  font-size: clamp(27px, 6vw, 39px);
+  font-weight: bold;
+  line-height: 1.8;
+  color: var(--dark-gold);
+  margin: 15px 0 20px;
 }
 
-.message{
-
- background:#fff9ec;
-
- border:1px solid #e4d2aa;
-
- border-radius:17px;
-
- padding:20px 15px;
-
- line-height:2.1;
-
- font-family:'Amiri',serif;
-
- font-size:19px;
-
- margin:20px 0;
-
+.intro {
+  font-size: 25px;
+  margin: 15px 0;
 }
 
-a{color:#8e6a2e;text-decoration:none}
+.families {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 8px;
+  margin: 35px 0;
+  padding: 10px 0;
+}
 
-.footer{font-size:13px;color:#a28b66;margin-top:25px}
+.family {
+  min-width: 0;
+  padding: 5px;
+}
 
-#musicFallback{display:none}
+.family-title {
+  font-size: 25px;
+  font-weight: bold;
+  color: var(--dark-gold);
+  margin-bottom: 10px;
+}
 
+.family-name {
+  font-size: clamp(19px, 4.5vw, 26px);
+  font-weight: bold;
+  line-height: 1.7;
+  color: #654b2d;
+}
+
+.and {
+  font-size: 38px;
+  color: var(--gold);
+  font-weight: bold;
+}
+
+.invitation-text {
+  font-size: 27px;
+  margin: 30px 0 15px;
+}
+
+.couple-title {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  align-items: center;
+  margin: 20px 0;
+}
+
+.person {
+  flex: 1;
+  min-width: 0;
+}
+
+.person-label {
+  font-size: 23px;
+  color: var(--dark-gold);
+}
+
+.person-name {
+  font-size: clamp(38px, 8vw, 55px);
+  font-weight: bold;
+  color: #967139;
+  line-height: 1.5;
+}
+
+.couple-and {
+  font-size: 45px;
+  color: var(--gold);
+}
+
+.blessing-end {
+  font-size: 25px;
+  margin: 25px 0;
+  color: var(--dark-gold);
+}
+
+.section {
+  border-top: 1px solid #cbb58c;
+  padding-top: 20px;
+  margin-top: 25px;
+}
+
+.section h2 {
+  font-size: 27px;
+  color: var(--dark-gold);
+  margin: 10px 0 18px;
+}
+
+.date {
+  font-size: 25px;
+  color: var(--gold);
+  margin: 20px 0;
+  font-weight: bold;
+}
+
+.details {
+  font-size: 21px;
+  line-height: 2;
+}
+
+.countdown {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.time {
+  background: #f4ecdf;
+  border: 1px solid #c6ad7d;
+  border-radius: 12px;
+  padding: 12px 10px;
+  min-width: 72px;
+}
+
+.time strong {
+  display: block;
+  font-size: 25px;
+  color: var(--dark-gold);
+}
+
+.time span {
+  font-size: 14px;
+  color: var(--brown);
+}
+
+.message {
+  background: #f7f0e3;
+  border: 1px solid #d8c5a1;
+  border-radius: 15px;
+  padding: 20px;
+  font-size: 21px;
+  line-height: 2.1;
+  margin: 20px 0;
+}
+
+.final-message {
+  font-size: 30px;
+  font-weight: bold;
+  color: var(--dark-gold);
+  margin: 35px 0 20px;
+  line-height: 1.8;
+}
+
+a {
+  color: var(--dark-gold);
+  text-decoration: none;
+}
+
+button {
+  border: 1px solid #b89a67;
+  border-radius: 30px;
+  padding: 13px 25px;
+  background: linear-gradient(120deg, #96723c, #ddc18b);
+  color: white;
+  font-family: 'Cairo', sans-serif;
+  font-size: 16px;
+  cursor: pointer;
+  margin: 10px;
+  transition: .3s;
+}
+
+button:hover {
+  transform: scale(1.04);
+  box-shadow: 0 5px 15px #96723c40;
+}
+
+.footer {
+  font-size: 18px;
+  color: var(--dark-gold);
+  margin-top: 25px;
+  line-height: 2;
+}
+
+#invitation {
+  display: none;
+}
+
+#musicFallback {
+  display: none;
+}
+
+/* الظرف */
+
+.envelope-container {
+  margin: 30px auto;
+}
+
+.envelope {
+  width: 210px;
+  height: 140px;
+  margin: auto;
+  position: relative;
+  background: #d1b47c;
+  border-radius: 7px;
+  cursor: pointer;
+  box-shadow: 0 8px 20px #8b6a3430;
+  transition: .5s;
+}
+
+.envelope:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-left: 105px solid transparent;
+  border-right: 105px solid transparent;
+  border-top: 80px solid #b18a45;
+  transform-origin: top;
+  transition: .7s;
+  z-index: 2;
+}
+
+.envelope:after {
+  content: "♥";
+  position: absolute;
+  top: 50px;
+  left: 88px;
+  font-size: 32px;
+  color: white;
+  z-index: 3;
+}
+
+.envelope.open:before {
+  transform: rotateX(180deg);
+}
+
+.envelope.open {
+  transform: translateY(8px);
+}
+
+/* الهاتف */
+
+@media(max-width:480px) {
+  .page {
+    padding: 30px 12px;
+    min-height: 850px;
+  }
+
+  .families {
+    gap: 2px;
+  }
+
+  .family-title {
+    font-size: 20px;
+  }
+
+  .family-name {
+    font-size: 18px;
+  }
+
+  .and {
+    font-size: 29px;
+  }
+
+  .intro {
+    font-size: 21px;
+  }
+
+  .invitation-text {
+    font-size: 23px;
+  }
+
+  .person-name {
+    font-size: 37px;
+  }
+
+  .person-label {
+    font-size: 19px;
+  }
+
+  .couple-and {
+    font-size: 34px;
+  }
+
+  .final-message {
+    font-size: 25px;
+  }
+
+  .details {
+    font-size: 18px;
+  }
+
+  .date {
+    font-size: 22px;
+  }
+}
 </style>
-
 </head>
 
 <body>
 
 <div class="page">
+<div class="inner">
 
-<div class="gold">بسم الله الرحمن الرحيم</div>
+<!-- البسملة والعبارة الرئيسية -->
 
-<h1>دعوة لحضور حفل زفاف</h1>
+<div class="blessing">
+بارك الله لهما وبارك عليهما
+<br>
+وجمع بينهما في خير
+</div>
 
-<p class="small">بكل الحب والفرح، نتشرف بدعوتكم لمشاركتنا أجمل أيام العمر</p>
+<p class="intro">
+بكل حب وود يتشرف
+</p>
 
-<div class="envelope" id="envelope" onclick="openInvitation()"></div>
+<!-- الظرف المتحرك -->
 
-<button id="openBtn" onclick="openInvitation()">افتح دعوتك ❤️</button>
+<div class="envelope-container" id="envelopeContainer">
+  <div class="envelope" id="envelope"
+       onclick="openInvitation()"></div>
+</div>
+
+<button id="openBtn" onclick="openInvitation()">
+افتح دعوتك ❤️
+</button>
 
 <div id="invitation">
 
-<div class="names">المهندس محمد <span class="heart">&</span> وعد</div>
+<!-- أسماء العائلتين -->
 
-<p>بكل الحب، ندعوكم لمشاركتنا فرحة العمر</p>
+<div class="families">
 
-<div class="info">
+  <!-- القسم الأيمن -->
 
-<h2 class="gold">موعد الزفاف</h2>
+  <div class="family">
+    <div class="family-title">
+      أبناء المرحوم
+    </div>
 
-<p>الثلاثاء 15 / 06 / 2027</p>
+    <div class="family-name">
+      المهندس سمير مسعود السمهوري
+    </div>
+  </div>
 
-<p>من الساعة 9:00 مساءً حتى 12:00 منتصف الليل</p>
+  <!-- حرف الواو -->
 
-</div>
+  <div class="and">و</div>
 
-<h2 class="gold">العد التنازلي لفرحتنا</h2>
+  <!-- القسم الأيسر -->
 
-<div class="countdown">
+  <div class="family">
+    <div class="family-title">
+      السيد
+    </div>
 
-<div class="time"><strong id="days">0</strong><span>يوم</span></div>
-
-<div class="time"><strong id="hours">0</strong><span>ساعة</span></div>
-
-<div class="time"><strong id="minutes">0</strong><span>دقيقة</span></div>
-
-<div class="time"><strong id="seconds">0</strong><span>ثانية</span></div>
-
-</div>
-
-<div class="info">
-
-<h2 class="gold">مكان الحفل</h2>
-
-<p>Panorama Blue</p>
-
-<p>عمّان – امتداد شارع السلام</p>
-
-<a target="_blank" rel="noopener"
-
-href="https://www.google.com/maps/dir/?api=1&destination=31.86794%2C35.83174">
-
-📍 افتح دبوس القاعة على خرائط Google
-
-</a>
+    <div class="family-name">
+      خالد حسن الحشكي
+    </div>
+  </div>
 
 </div>
 
-<h2 class="gold">إلى وعد ❤️</h2>
+<!-- دعوة الزفاف -->
 
-<div class="message">
+<div class="invitation-text">
+بدعوتكم لحضور حفل زفاف
+</div>
 
-لم تكوني مجرد صدفة جميلة في حياتي، بل كنتِ أجمل اختيار وأحلى نصيب.<br>
+<!-- أسماء العروسين -->
 
-واليوم، لا أبدأ معكِ يوماً جديداً فقط، بل أبدأ معكِ عمراً كاملاً، أتمنى أن نملأه حباً وطمأنينة وضحكات لا تنتهي.<br>
+<div class="couple-title">
 
-وعد، أتمنى أن أبقى لكِ الأمان والسند، وأن تكون كل أيامنا القادمة أجمل من أحلامنا.<br>
+  <div class="person">
+    <div class="person-label">المهندس</div>
+    <div class="person-name">محمد</div>
+  </div>
 
-أحبكِ اليوم، وغداً، وكل العمر.<br>
+  <div class="couple-and">و</div>
 
-محمد ❤️
+  <div class="person">
+    <div class="person-label">العروس</div>
+    <div class="person-name">وعد</div>
+  </div>
 
 </div>
 
-<p id="musicFallback">إذا لم تبدأ الموسيقى تلقائياً، اضغط زر تشغيل الموسيقى.</p>
+<div class="blessing-end">
+وذلك بمشيئة الله تعالى
+</div>
 
-<button id="musicBtn" onclick="playMusic()">♫ تشغيل الموسيقى</button>
+<!-- موعد الزفاف -->
 
-<p>
+<div class="section">
 
-<a target="_blank" rel="noopener"
+  <h2>موعد الزفاف</h2>
 
-href="https://wa.me/962791300103?text=%D9%8A%D8%B3%D8%B9%D8%AF%D9%86%D8%A7%20%D8%AA%D8%A3%D9%83%D9%8A%D8%AF%20%D8%AD%D8%B6%D9%88%D8%B1%D9%83%D9%85%20%D8%AD%D9%81%D9%84%20%D8%B2%D9%81%D8%A7%D9%81%20%D8%A7%D9%84%D9%85%D9%87%D9%86%D8%AF%D8%B3%20%D9%85%D8%AD%D9%85%D8%AF%20%D9%88%D9%88%D8%B9%D8%AF%20%D9%8A%D9%88%D9%85%2015%20%D8%AD%D8%B2%D9%8A%D8%B1%D8%A7%D9%86%202027">
+  <div class="date">
+    الثلاثاء 15 يونيو 2027
+  </div>
 
-<button>تأكيد الحضور عبر واتساب 💌</button>
+  <p class="details">
+    من الساعة 9:00 مساءً حتى 12:00 منتصف الليل
+  </p>
 
-</a>
+</div>
 
+<!-- العد التنازلي -->
+
+<div class="section">
+
+  <h2>العد التنازلي لفرحتنا ❤️</h2>
+
+  <div class="countdown">
+
+    <div class="time">
+      <strong id="days">0</strong>
+      <span>يوم</span>
+    </div>
+
+    <div class="time">
+      <strong id="hours">0</strong>
+      <span>ساعة</span>
+    </div>
+
+    <div class="time">
+      <strong id="minutes">0</strong>
+      <span>دقيقة</span>
+    </div>
+
+    <div class="time">
+      <strong id="seconds">0</strong>
+      <span>ثانية</span>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- مكان الحفل -->
+
+<div class="section">
+
+  <h2>مكان الحفل</h2>
+
+  <p class="details">
+    Panorama Blue
+    <br>
+    عمّان – امتداد شارع السلام
+  </p>
+
+  <a target="_blank" rel="noopener"
+  href="https://www.google.com/maps/dir/?api=1&destination=31.86794%2C35.83174">
+    📍 افتح موقع القاعة على خرائط Google
+  </a>
+
+</div>
+
+<!-- رسالة العريس -->
+
+<div class="section">
+
+  <h2>إلى وعد ❤️</h2>
+
+  <div class="message">
+
+    لم تكوني مجرد صدفة جميلة في حياتي، بل كنتِ أجمل اختيار وأحلى نصيب.
+    <br>
+
+    واليوم، لا أبدأ معكِ يوماً جديداً فقط، بل أبدأ معكِ عمراً كاملاً، أتمنى أن نملأه حباً وطمأنينة وضحكات لا تنتهي.
+    <br>
+
+    وعد، أتمنى أن أبقى لكِ الأمان والسند، وأن تكون كل أيامنا القادمة أجمل من أحلامنا.
+    <br>
+
+    أحبكِ اليوم، وغداً، وكل العمر.
+    <br>
+
+    محمد ❤️
+
+  </div>
+
+</div>
+
+<!-- العبارة الختامية -->
+
+<div class="final-message">
+وبحضوركم يتم فرحنا والسرور
+</div>
+
+<!-- الموسيقى -->
+
+<p id="musicFallback">
+إذا لم تبدأ الموسيقى تلقائياً، اضغط زر تشغيل الموسيقى.
 </p>
 
+<button id="musicBtn" onclick="playMusic()">
+♫ تشغيل الموسيقى
+</button>
+
+<!-- تأكيد الحضور -->
+
+<div class="section">
+
+  <a target="_blank" rel="noopener"
+  href="https://wa.me/962791300103?text=%D9%8A%D8%B3%D8%B9%D8%AF%D9%86%D8%A7%20%D8%AA%D8%A3%D9%83%D9%8A%D8%AF%20%D8%AD%D8%B6%D9%88%D8%B1%D9%83%D9%85%20%D8%AD%D9%81%D9%84%20%D8%B2%D9%81%D8%A7%D9%81%20%D8%A7%D9%84%D9%85%D9%87%D9%86%D8%AF%D8%B3%20%D9%85%D8%AD%D9%85%D8%AF%20%D9%88%D9%88%D8%B9%D8%AF">
+
+    <button>
+      تأكيد الحضور عبر واتساب 💌
+    </button>
+
+  </a>
+
+</div>
+
 <div class="footer">
-
-حضوركم يزيد فرحتنا جمالاً ❤️<br>
-
-المهندس محمد & وعد – 2027
-
+حضوركم شرف لنا وفرحتنا لا تكتمل إلا بكم ❤️
+<br>
+المهندس محمد & وعد
 </div>
 
 </div>
-
+</div>
 </div>
 
-<!-- ملف الأغنية يجب أن يبقى بجانب index.html -->
+<!-- ملف الموسيقى بجانب index.html -->
 
-<audio id="weddingMusic" src="wedding-music.mp3" preload="auto" loop></audio>
+<audio id="weddingMusic"
+src="wedding-music.mp3"
+preload="auto"
+loop>
+</audio>
 
 <script>
 
-let opened=false;
+let opened = false;
 
-function openInvitation(){
+function openInvitation() {
 
- if(opened)return;
+  if (opened) return;
 
- opened=true;
+  opened = true;
 
- document.getElementById('envelope').classList.add('open');
+  document.getElementById('envelope')
+    .classList.add('open');
 
- document.getElementById('invitation').style.display='block';
+  document.getElementById('invitation')
+    .style.display = 'block';
 
- document.getElementById('openBtn').style.display='none';
+  document.getElementById('openBtn')
+    .style.display = 'none';
 
- playMusic();
+  document.getElementById('envelopeContainer')
+    .style.display = 'none';
 
- setTimeout(()=>{
+  playMusic();
 
-  document.getElementById('invitation').scrollIntoView({behavior:'smooth'});
+  setTimeout(() => {
 
- },300);
+    document.getElementById('invitation')
+      .scrollIntoView({behavior: 'smooth'});
 
-}
-
-function playMusic(){
-
- const music=document.getElementById('weddingMusic');
-
- music.play().then(()=>{
-
-  document.getElementById('musicBtn').textContent='♫ الموسيقى تعمل الآن';
-
-  document.getElementById('musicFallback').style.display='none';
-
- }).catch(()=>{
-
-  document.getElementById('musicFallback').style.display='block';
-
-  document.getElementById('musicBtn').textContent='♫ اضغط لتشغيل الموسيقى';
-
- });
+  }, 300);
 
 }
 
-const weddingDate=new Date(2027,5,15,21,0,0).getTime();
+/* تشغيل الموسيقى */
 
-function updateCountdown(){
+function playMusic() {
 
- let diff=Math.max(0,weddingDate-Date.now());
+  const music = document.getElementById('weddingMusic');
 
- document.getElementById('days').textContent=Math.floor(diff/86400000);
+  music.play().then(() => {
 
- document.getElementById('hours').textContent=Math.floor(diff%86400000/3600000);
+    document.getElementById('musicBtn').textContent =
+      '♫ الموسيقى تعمل الآن';
 
- document.getElementById('minutes').textContent=Math.floor(diff%3600000/60000);
+    document.getElementById('musicFallback')
+      .style.display = 'none';
 
- document.getElementById('seconds').textContent=Math.floor(diff%60000/1000);
+  }).catch(() => {
+
+    document.getElementById('musicFallback')
+      .style.display = 'block';
+
+    document.getElementById('musicBtn').textContent =
+      '♫ اضغط لتشغيل الموسيقى';
+
+  });
+
+}
+
+/* العد التنازلي */
+
+const weddingDate =
+  new Date(2027, 5, 15, 21, 0, 0).getTime();
+
+function updateCountdown() {
+
+  let diff = Math.max(0, weddingDate - Date.now());
+
+  document.getElementById('days').textContent =
+    Math.floor(diff / 86400000);
+
+  document.getElementById('hours').textContent =
+    Math.floor(diff % 86400000 / 3600000);
+
+  document.getElementById('minutes').textContent =
+    Math.floor(diff % 3600000 / 60000);
+
+  document.getElementById('seconds').textContent =
+    Math.floor(diff % 60000 / 1000);
 
 }
 
 updateCountdown();
 
-setInterval(updateCountdown,1000);
+setInterval(updateCountdown, 1000);
 
 </script>
 
 </body>
-
 </html>
